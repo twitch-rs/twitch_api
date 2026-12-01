@@ -8,9 +8,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Predictions](https://dev.twitch.tv/docs/api/reference#get-predictions) | - | [`get_predictions`] |
-//! | [Create Prediction](https://dev.twitch.tv/docs/api/reference#create-prediction) | - | [`create_prediction`] |
-//! | [End Prediction](https://dev.twitch.tv/docs/api/reference#end-prediction) | - | [`end_prediction`] |
+//! | [Get Predictions](https://dev.twitch.tv/docs/api/reference/predictions#get-predictions) | - | [`get_predictions`] |
+//! | [Create Prediction](https://dev.twitch.tv/docs/api/reference/predictions#create-prediction) | - | [`create_prediction`] |
+//! | [End Prediction](https://dev.twitch.tv/docs/api/reference/predictions#end-prediction) | - | [`end_prediction`] |
 //!
 //! </details>
 //!

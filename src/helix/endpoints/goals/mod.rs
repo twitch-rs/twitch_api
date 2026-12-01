@@ -10,7 +10,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Creator Goals](https://dev.twitch.tv/docs/api/reference#get-creator-goals) | - | [`get_creator_goals`] |
+//! | [Get Creator Goals](https://dev.twitch.tv/docs/api/reference/goals#get-creator-goals) | - | [`get_creator_goals`] |
 //!
 //! </details>
 //!

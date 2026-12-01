@@ -25,8 +25,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Search Categories](https://dev.twitch.tv/docs/api/reference#search-categories) | [`HelixClient::search_categories`](crate::helix::HelixClient::search_categories) | [`search_categories`] |
-//! | [Search Channels](https://dev.twitch.tv/docs/api/reference#search-channels) | [`HelixClient::search_channels`](crate::helix::HelixClient::search_channels) | [`search_channels`] |
+//! | [Search Categories](https://dev.twitch.tv/docs/api/reference/search#search-categories) | [`HelixClient::search_categories`](crate::helix::HelixClient::search_categories) | [`search_categories`] |
+//! | [Search Channels](https://dev.twitch.tv/docs/api/reference/search#search-channels) | [`HelixClient::search_channels`](crate::helix::HelixClient::search_channels) | [`search_channels`] |
 //!
 //! </details>
 //!

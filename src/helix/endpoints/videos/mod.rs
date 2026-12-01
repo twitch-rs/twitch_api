@@ -26,8 +26,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Videos](https://dev.twitch.tv/docs/api/reference#get-videos) | - | [`get_videos`] |
-//! | [Delete Videos](https://dev.twitch.tv/docs/api/reference#delete-videos) | - | [`delete_videos`] |
+//! | [Get Videos](https://dev.twitch.tv/docs/api/reference/videos#get-videos) | - | [`get_videos`] |
+//! | [Delete Videos](https://dev.twitch.tv/docs/api/reference/videos#delete-videos) | - | [`delete_videos`] |
 //!
 //! </details>
 //!

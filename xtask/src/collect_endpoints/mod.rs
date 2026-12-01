@@ -2,20 +2,19 @@ use std::path::Path;
 
 use color_eyre::eyre::{Context, OptionExt, Result};
 use std::fs;
-use url::Url;
-use xshell::{cmd, Shell};
+use xshell::{Shell, cmd};
 
 mod eventsub;
 mod helix;
-pub mod html;
+mod markdown;
 pub mod rustdoc;
 
 pub static HELIX_SOURCE_FILE: &str = "src/helix/mod.rs";
 pub static HELIX_ENDPOINTS_FOLDER: &str = "src/helix/endpoints/";
-static HELIX_URL: &str = "https://dev.twitch.tv/docs/api/reference";
+static HELIX_URL: &str = "https://dev.twitch.tv/docs/api/reference.md";
 
 pub static EVENTSUB_SOURCE_FILE: &str = "src/eventsub/mod.rs";
-static EVENTSUB_URL: &str = "https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types";
+static EVENTSUB_URL: &str = "https://dev.twitch.tv/docs/eventsub/reference.md";
 
 pub fn run(sh: &Shell, build_json_docs: bool, all_features: &str) -> Result<()> {
     let helix_h = std::thread::spawn(|| -> Result<String> {
@@ -51,8 +50,7 @@ pub fn run(sh: &Shell, build_json_docs: bool, all_features: &str) -> Result<()> 
 
     std::thread::scope(|s| -> Result<()> {
         let h1 = s.spawn(|| -> Result<()> {
-            let overview =
-                helix::make_overview(&Url::parse(HELIX_URL).unwrap(), &helix, &helix_rustdoc)?;
+            let overview = helix::make_overview(&helix, &helix_rustdoc)?;
             paste_in_file(HELIX_SOURCE_FILE, overview.0)?;
             for (module, doc) in overview.1 {
                 let path = format!("{}{}/mod.rs", HELIX_ENDPOINTS_FOLDER, module);
@@ -63,11 +61,7 @@ pub fn run(sh: &Shell, build_json_docs: bool, all_features: &str) -> Result<()> 
             Ok(())
         });
         let h2 = s.spawn(|| {
-            let overview = eventsub::make_overview(
-                &Url::parse(EVENTSUB_URL).unwrap(),
-                &eventsub,
-                &eventsub_rustdoc,
-            )?;
+            let overview = eventsub::make_overview(&eventsub, &eventsub_rustdoc)?;
             paste_in_file(EVENTSUB_SOURCE_FILE, overview)
         });
 

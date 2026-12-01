@@ -8,8 +8,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Teams](https://dev.twitch.tv/docs/api/reference#get-channel-teams) | - | [`get_channel_teams`] |
-//! | [Get Teams](https://dev.twitch.tv/docs/api/reference#get-teams) | - | [`get_teams`] |
+//! | [Get Teams](https://dev.twitch.tv/docs/api/reference/teams#get-teams) | - | [`get_teams`] |
+//! | [Get Channel Teams](https://dev.twitch.tv/docs/api/reference/teams#get-channel-teams) | - | [`get_channel_teams`] |
 //!
 //! </details>
 //!

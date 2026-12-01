@@ -28,12 +28,12 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Create Custom Rewards](https://dev.twitch.tv/docs/api/reference#create-custom-rewards) | - | [`create_custom_rewards`] |
-//! | [Delete Custom Reward](https://dev.twitch.tv/docs/api/reference#delete-custom-reward) | - | [`delete_custom_reward`] |
-//! | [Get Custom Reward](https://dev.twitch.tv/docs/api/reference#get-custom-reward) | [`HelixClient::get_custom_rewards`](crate::helix::HelixClient::get_custom_rewards) | [`get_custom_reward`] |
-//! | [Get Custom Reward Redemption](https://dev.twitch.tv/docs/api/reference#get-custom-reward-redemption) | - | [`get_custom_reward_redemption`] |
-//! | [Update Custom Reward](https://dev.twitch.tv/docs/api/reference#update-custom-reward) | - | [`update_custom_reward`] |
-//! | [Update Redemption Status](https://dev.twitch.tv/docs/api/reference#update-redemption-status) | - | [`update_redemption_status`] |
+//! | [Get Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#get-custom-reward) | [`HelixClient::get_custom_rewards`](crate::helix::HelixClient::get_custom_rewards) | [`get_custom_reward`] |
+//! | [Create Custom Rewards](https://dev.twitch.tv/docs/api/reference/channel-points#create-custom-rewards) | - | [`create_custom_rewards`] |
+//! | [Update Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#update-custom-reward) | - | [`update_custom_reward`] |
+//! | [Delete Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#delete-custom-reward) | - | [`delete_custom_reward`] |
+//! | [Get Custom Reward Redemption](https://dev.twitch.tv/docs/api/reference/channel-points#get-custom-reward-redemption) | - | [`get_custom_reward_redemption`] |
+//! | [Update Redemption Status](https://dev.twitch.tv/docs/api/reference/channel-points#update-redemption-status) | - | [`update_redemption_status`] |
 //!
 //! </details>
 //!

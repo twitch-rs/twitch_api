@@ -8,12 +8,12 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference#get-channel-stream-schedule) | - | [`get_channel_stream_schedule`] |
-//! | [Get Channel iCalendar](https://dev.twitch.tv/docs/api/reference#get-channel-icalendar) | - | - |
-//! | [Update Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference#update-channel-stream-schedule) | - | [`update_channel_stream_schedule`] |
-//! | [Create Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#create-channel-stream-schedule-segment) | - | [`create_channel_stream_schedule_segment`] |
-//! | [Update Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#update-channel-stream-schedule-segment) | - | [`update_channel_stream_schedule_segment`] |
-//! | [Delete Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#delete-channel-stream-schedule-segment) | - | [`delete_channel_stream_schedule_segment`] |
+//! | [Get Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference/schedule#get-channel-stream-schedule) | - | [`get_channel_stream_schedule`] |
+//! | [Get Channel iCalendar](https://dev.twitch.tv/docs/api/reference/schedule#get-channel-icalendar) | - | - |
+//! | [Create Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#create-channel-stream-schedule-segment) | - | [`create_channel_stream_schedule_segment`] |
+//! | [Update Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#update-channel-stream-schedule-segment) | - | [`update_channel_stream_schedule_segment`] |
+//! | [Delete Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#delete-channel-stream-schedule-segment) | - | [`delete_channel_stream_schedule_segment`] |
+//! | [Update Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference/schedule#update-channel-stream-schedule) | - | [`update_channel_stream_schedule`] |
 //!
 //! </details>
 //!

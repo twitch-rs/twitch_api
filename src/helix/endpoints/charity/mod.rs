@@ -8,8 +8,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Charity Campaign](https://dev.twitch.tv/docs/api/reference#get-charity-campaign) | - | [`get_charity_campaign`] |
-//! | [Get Charity Campaign Donations](https://dev.twitch.tv/docs/api/reference#get-charity-campaign-donations) | - | [`get_charity_campaign_donations`] |
+//! | [Get Charity Campaign](https://dev.twitch.tv/docs/api/reference/charity#get-charity-campaign) | - | [`get_charity_campaign`] |
+//! | [Get Charity Campaign Donations](https://dev.twitch.tv/docs/api/reference/charity#get-charity-campaign-donations) | - | [`get_charity_campaign_donations`] |
 //!
 //! </details>
 //!

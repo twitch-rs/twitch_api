@@ -8,9 +8,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Polls](https://dev.twitch.tv/docs/api/reference#get-polls) | - | [`get_polls`] |
-//! | [Create Poll](https://dev.twitch.tv/docs/api/reference#create-poll) | - | [`create_poll`] |
-//! | [End Poll](https://dev.twitch.tv/docs/api/reference#end-poll) | - | [`end_poll`] |
+//! | [Get Polls](https://dev.twitch.tv/docs/api/reference/polls#get-polls) | - | [`get_polls`] |
+//! | [Create Poll](https://dev.twitch.tv/docs/api/reference/polls#create-poll) | - | [`create_poll`] |
+//! | [End Poll](https://dev.twitch.tv/docs/api/reference/polls#end-poll) | - | [`end_poll`] |
 //!
 //! </details>
 //!
