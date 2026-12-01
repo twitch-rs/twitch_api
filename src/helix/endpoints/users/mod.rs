@@ -27,15 +27,15 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Users](https://dev.twitch.tv/docs/api/reference#get-users) | [`HelixClient::get_user_from_id`](crate::helix::HelixClient::get_user_from_id), [`HelixClient::get_user_from_login`](crate::helix::HelixClient::get_user_from_login), [`HelixClient::get_users_from_ids`](crate::helix::HelixClient::get_users_from_ids), [`HelixClient::get_users_from_logins`](crate::helix::HelixClient::get_users_from_logins) | [`get_users`] |
-//! | [Update User](https://dev.twitch.tv/docs/api/reference#update-user) | [`HelixClient::update_user_description`](crate::helix::HelixClient::update_user_description) | [`update_user`] |
-//! | [Get Authorization By User](https://dev.twitch.tv/docs/api/reference#get-authorization-by-user) | [`HelixClient::get_authorization_by_user`](crate::helix::HelixClient::get_authorization_by_user) | [`get_authorization_by_user`] |
-//! | [Get User Block List](https://dev.twitch.tv/docs/api/reference#get-user-block-list) | - | [`get_user_block_list`] |
-//! | [Block User](https://dev.twitch.tv/docs/api/reference#block-user) | [`HelixClient::block_user`](crate::helix::HelixClient::block_user) | [`block_user`] |
-//! | [Unblock User](https://dev.twitch.tv/docs/api/reference#unblock-user) | [`HelixClient::unblock_user`](crate::helix::HelixClient::unblock_user) | [`unblock_user`] |
-//! | [Get User Extensions](https://dev.twitch.tv/docs/api/reference#get-user-extensions) | [`HelixClient::get_user_extensions`](crate::helix::HelixClient::get_user_extensions) | [`get_user_extensions`] |
-//! | [Get User Active Extensions](https://dev.twitch.tv/docs/api/reference#get-user-active-extensions) | [`HelixClient::get_user_active_extensions`](crate::helix::HelixClient::get_user_active_extensions) | [`get_user_active_extensions`] |
-//! | [Update User Extensions](https://dev.twitch.tv/docs/api/reference#update-user-extensions) | - | [`update_user_extensions`] |
+//! | [Get Authorization By User](https://dev.twitch.tv/docs/api/reference/users#get-authorization-by-user) | [`HelixClient::get_authorization_by_user`](crate::helix::HelixClient::get_authorization_by_user) | [`get_authorization_by_user`] |
+//! | [Get Users](https://dev.twitch.tv/docs/api/reference/users#get-users) | [`HelixClient::get_user_from_id`](crate::helix::HelixClient::get_user_from_id), [`HelixClient::get_user_from_login`](crate::helix::HelixClient::get_user_from_login), [`HelixClient::get_users_from_ids`](crate::helix::HelixClient::get_users_from_ids), [`HelixClient::get_users_from_logins`](crate::helix::HelixClient::get_users_from_logins) | [`get_users`] |
+//! | [Update User](https://dev.twitch.tv/docs/api/reference/users#update-user) | [`HelixClient::update_user_description`](crate::helix::HelixClient::update_user_description) | [`update_user`] |
+//! | [Get User Block List](https://dev.twitch.tv/docs/api/reference/users#get-user-block-list) | - | [`get_user_block_list`] |
+//! | [Block User](https://dev.twitch.tv/docs/api/reference/users#block-user) | [`HelixClient::block_user`](crate::helix::HelixClient::block_user) | [`block_user`] |
+//! | [Unblock User](https://dev.twitch.tv/docs/api/reference/users#unblock-user) | [`HelixClient::unblock_user`](crate::helix::HelixClient::unblock_user) | [`unblock_user`] |
+//! | [Get User Active Extensions](https://dev.twitch.tv/docs/api/reference/users#get-user-active-extensions) | [`HelixClient::get_user_active_extensions`](crate::helix::HelixClient::get_user_active_extensions) | [`get_user_active_extensions`] |
+//! | [Update User Extensions](https://dev.twitch.tv/docs/api/reference/users#update-user-extensions) | - | [`update_user_extensions`] |
+//! | [Get User Extensions](https://dev.twitch.tv/docs/api/reference/users#get-user-extensions) | [`HelixClient::get_user_extensions`](crate::helix::HelixClient::get_user_extensions) | [`get_user_extensions`] |
 //!
 //! </details>
 //!

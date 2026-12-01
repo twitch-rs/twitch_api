@@ -1,43 +1,46 @@
-use std::{borrow::Cow, collections::BTreeMap, fmt::Write};
+use std::{
+    collections::{BTreeMap, HashMap, HashSet},
+    fmt::Write,
+};
 
-use super::html;
+use crate::collect_endpoints::markdown::{EventIterExt, SimpleSectionDocument};
+
 use super::rustdoc::ParsedEventsubRustdoc;
-use color_eyre::eyre::{bail, Result};
-use url::Url;
+use color_eyre::eyre::{Context, Result, bail, eyre};
+use pulldown_cmark::{Event, HeadingLevel, Options, TagEnd};
 
-pub fn make_overview(base_url: &Url, raw: &str, rustdoc: &ParsedEventsubRustdoc) -> Result<String> {
-    let parser = tl::parse(raw, tl::ParserOptions::new())?;
-    let table = html::tbody_below_id(&parser, "subscription-types")?;
-    let children = table.children();
-
-    // the categories should be sorted (thus a BTreeMap)
-    let mut categories = BTreeMap::<String, Vec<EventSubRow>>::new();
-    for row in children
-        .top()
-        .iter()
-        .filter_map(|it| it.get(parser.parser()).and_then(|n| n.as_tag()))
-    {
-        let row = EventSubRow::parse(row, parser.parser(), base_url)?;
-        let Some((category, _)) = row.name.split_once('.') else {
-            bail!("Invalid category name: {}", row.name);
-        };
-        if let Some(cat) = categories.get_mut(category) {
-            cat.push(row);
-        } else {
-            categories.insert(category.to_owned(), vec![row]);
-        }
+pub fn make_overview(raw: &str, rustdoc: &ParsedEventsubRustdoc) -> Result<String> {
+    let doc = SimpleSectionDocument::parse(pulldown_cmark::Parser::new_ext(
+        raw,
+        pulldown_cmark::Options::all(),
+    ))?;
+    let mut categories = BTreeMap::<_, Vec<_>>::new();
+    let mut urls = HashSet::new();
+    for item in doc.sections.iter().flat_map(|f| f.items.iter()) {
+        let (page, anchor) = item
+            .link
+            .split_once('#')
+            .ok_or_else(|| eyre!("no anchor in link: {}", item.link))?;
+        urls.insert(page);
+        let category = anchor.split_once('-').map_or(anchor, |a| a.0);
+        categories.entry(category).or_default().push(item);
     }
 
-    struct EventSubEntry<'a> {
+    let mut name_to_data = HashMap::new();
+    for url in urls {
+        name_to_data.extend(collect_subscription_data(url).with_context(|| url.to_owned())?);
+    }
+
+    struct EventSubEntry {
         name: String,
         subscription_link: Option<String>,
         payload_link: Option<String>,
-        ty: Cow<'a, str>,
+        ty: String,
     }
 
     let mut doc = String::new();
     for (category, subscriptions) in categories.into_iter() {
-        let implemented = rustdoc.types.get(category.as_str());
+        let implemented = rustdoc.types.get(category);
         let is_implemented = |sub: &str, payload: &str| {
             if let Some(types) = implemented {
                 types.contains(sub) && types.contains(payload)
@@ -47,9 +50,17 @@ pub fn make_overview(base_url: &Url, raw: &str, rustdoc: &ParsedEventsubRustdoc)
         };
 
         let mut resolved = subscriptions
-            .into_iter()
+            .iter()
             .map(|sub| {
-                let sub_name = sub.struct_name();
+                let sub_id = sub
+                    .link
+                    .split_once('#')
+                    .map(|l| l.1)
+                    .ok_or_else(|| eyre!("bad link: {}", sub.link))?;
+                let Some(data) = name_to_data.get(sub_id) else {
+                    bail!("missing data for {sub_id}");
+                };
+                let sub_name = data.struct_name();
                 let payload_name = format!("{sub_name}Payload");
                 let fmt_name = |n: &str| {
                     if n.len() < 40 {
@@ -58,34 +69,38 @@ pub fn make_overview(base_url: &Url, raw: &str, rustdoc: &ParsedEventsubRustdoc)
                         format!("<span style=\"font-size: 0.9em\">`{n}`</span>")
                     }
                 };
-                let version = if sub.is_numeric_version() {
-                    format!("v{}", sub.version)
+                let version = if data.is_numeric_version() {
+                    format!("v{}", data.version)
                 } else {
-                    sub.version.to_string()
+                    data.version.to_string()
                 };
 
-                let name = format!("[{}]({}) ({version})", fmt_name(&sub.name), sub.link);
+                let name = format!(
+                    "[{}]({}) ({version})",
+                    fmt_name(&data.name),
+                    sub.link.replacen(".md", "", 1)
+                );
                 if is_implemented(&sub_name, &payload_name) {
-                    EventSubEntry {
+                    Ok(EventSubEntry {
                         name,
                         subscription_link: Some(format!("[{sub_name}]({category}::{sub_name})")),
                         payload_link: Some(format!("[{payload_name}]({category}::{payload_name})")),
-                        ty: sub.name,
-                    }
+                        ty: data.name.clone(),
+                    })
                 } else {
                     println!(
                         "[EventSub]: missing {} ({sub_name}/{payload_name})",
-                        sub.name
+                        data.name
                     );
-                    EventSubEntry {
+                    Ok(EventSubEntry {
                         name,
                         subscription_link: None,
                         payload_link: None,
-                        ty: sub.name,
-                    }
+                        ty: data.name.clone(),
+                    })
                 }
             })
-            .collect::<Vec<_>>();
+            .collect::<Result<Vec<_>>>()?;
         resolved.sort_by(|a, b| a.ty.cmp(&b.ty));
 
         let n_implemented = resolved
@@ -130,46 +145,90 @@ fn append_pascal(pascal: &mut String, s: &str) {
     }
 }
 
-struct EventSubRow<'a> {
-    /// e.g. "#automodmessagehold"
-    link: Url,
+/// Documentation for a single subscription. This has the format
+///
+/// ```markdown
+/// ## Heading {#id}
+///
+/// Description.
+///
+/// ### Subscription
+///
+/// - Type: `a.b.c`
+/// - Version: `1`
+/// - Transports: Webhook, WebSocket, Conduit
+///
+/// ### A lot of other H3s
+/// ```
+#[derive(Debug)]
+struct EventSubSubscriptionData {
     /// e.g. "automod.message.hold"
-    name: Cow<'a, str>,
+    name: String,
     /// e.g. "1"
-    version: Cow<'a, str>,
+    version: String,
 }
 
-impl<'a> EventSubRow<'a> {
-    pub fn parse(row: &'a tl::HTMLTag, parser: &'a tl::Parser, base_url: &Url) -> Result<Self> {
-        let children = row.children();
-        let mut tags = html::tags(&children, parser);
-
-        let (Some(sub_type_el), Some(name_el), Some(version_el)) = (
-            tags.next().and_then(|n| html::find_by_tag(n, parser, "a")),
-            tags.next()
-                .and_then(|n| html::find_by_tag(n, parser, "code")),
-            tags.next()
-                .and_then(|n| html::find_by_tag(n, parser, "code")),
-        ) else {
-            bail!("Failed to get <a>/<code> of <tr>")
+fn collect_subscription_data(page: &str) -> Result<HashMap<String, EventSubSubscriptionData>> {
+    let res = ureq::get(page).call()?.into_string()?;
+    let mut iter = pulldown_cmark::Parser::new_ext(&res, Options::all());
+    let mut subs = HashMap::new();
+    while let Some(id) = iter.forward_to_heading(HeadingLevel::H2) {
+        let Some(id) = id else {
+            bail!("h2 without an id");
         };
+        if &*id == "contents" {
+            continue;
+        }
 
-        let Some(sub_link) = sub_type_el
-            .attributes()
-            .get("href")
-            .flatten()
-            .map(|attr| attr.as_utf8_str())
-        else {
-            bail!("Failed to get href from <a>")
-        };
+        while iter.forward_to_heading(HeadingLevel::H3).is_some() {
+            let heading_name = iter.stringify_until(TagEnd::Heading(HeadingLevel::H3))?;
+            if heading_name == "Subscription" {
+                let data = find_subscription(&mut iter)?;
+                if let Some(prev) = subs.insert(id.clone().into(), data) {
+                    bail!("duplicate entry of {id}, prev: {prev:?}");
+                }
+                break;
+            }
+        }
+    }
+    Ok(subs)
+}
 
-        Ok(Self {
-            link: base_url.join(&sub_link)?,
-            name: name_el.inner_text(parser),
-            version: version_el.inner_text(parser),
-        })
+fn find_subscription<'a>(
+    iter: &mut impl Iterator<Item = Event<'a>>,
+) -> Result<EventSubSubscriptionData> {
+    iter.next_list_start()?;
+    let mut name = None;
+    let mut version = None;
+    loop {
+        iter.next_item_start()?;
+        let start = iter.next_text()?;
+        match &*start {
+            "Type: " => {
+                if let Some(prev) = name.replace(iter.next_inline_code()?.into()) {
+                    bail!("duplicate type, prev: {prev:?}");
+                }
+            }
+            "Version: " => {
+                if let Some(prev) = version.replace(iter.next_inline_code()?.into()) {
+                    bail!("duplicate version, prev: {prev:?}");
+                }
+            }
+            _ => (),
+        }
+        if name.is_some() && version.is_some() {
+            break;
+        }
+        iter.forward_to_end(TagEnd::Item)?;
     }
 
+    Ok(EventSubSubscriptionData {
+        name: name.unwrap(),
+        version: version.unwrap(),
+    })
+}
+
+impl EventSubSubscriptionData {
     pub fn struct_name(&self) -> String {
         let mut parts = self.name.split('.');
         let mut buf = String::new();

@@ -8,7 +8,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Hype Train Status](https://dev.twitch.tv/docs/api/reference#get-hype-train-status) | [`HelixClient::get_hype_train_status`](crate::helix::HelixClient::get_hype_train_status) | [`get_hype_train_status`] |
+//! | [Get Hype Train Status](https://dev.twitch.tv/docs/api/reference/hype-train#get-hype-train-status) | [`HelixClient::get_hype_train_status`](crate::helix::HelixClient::get_hype_train_status) | [`get_hype_train_status`] |
 //!
 //! </details>
 //!

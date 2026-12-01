@@ -157,10 +157,6 @@ serde_json = "1.0.107"
 reqwest = "0.13.1"
 hyper = "1.4.1"
 
-[build-dependencies]
-tower = "0.4.13"
-version_check = "0.9.4"
-
 [[example]]
 name = "automod_check"
 path = "examples/automod_check.rs"

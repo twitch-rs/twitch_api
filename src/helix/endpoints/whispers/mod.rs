@@ -10,7 +10,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Send Whisper](https://dev.twitch.tv/docs/api/reference#send-whisper) | [`HelixClient::send_whisper`](crate::helix::HelixClient::send_whisper) | [`send_whisper`] |
+//! | [Send Whisper](https://dev.twitch.tv/docs/api/reference/whispers#send-whisper) | [`HelixClient::send_whisper`](crate::helix::HelixClient::send_whisper) | [`send_whisper`] |
 //!
 //! </details>
 //!

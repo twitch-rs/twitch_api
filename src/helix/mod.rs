@@ -38,9 +38,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Start Commercial](https://dev.twitch.tv/docs/api/reference#start-commercial) | - | [`channels::start_commercial`] |
-//! | [Get Ad Schedule](https://dev.twitch.tv/docs/api/reference#get-ad-schedule) | - | [`channels::get_ad_schedule`] |
-//! | [Snooze Next Ad](https://dev.twitch.tv/docs/api/reference#snooze-next-ad) | - | [`channels::snooze_next_ad`] |
+//! | [Get Ad Schedule](https://dev.twitch.tv/docs/api/reference/ads#get-ad-schedule) | - | [`channels::get_ad_schedule`] |
+//! | [Snooze Next Ad](https://dev.twitch.tv/docs/api/reference/ads#snooze-next-ad) | - | [`channels::snooze_next_ad`] |
+//! | [Start Commercial](https://dev.twitch.tv/docs/api/reference/ads#start-commercial) | - | [`channels::start_commercial`] |
 //!
 //! </details>
 //!
@@ -48,8 +48,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Extension Analytics](https://dev.twitch.tv/docs/api/reference#get-extension-analytics) | - | - |
-//! | [Get Game Analytics](https://dev.twitch.tv/docs/api/reference#get-game-analytics) | - | - |
+//! | [Get Extension Analytics](https://dev.twitch.tv/docs/api/reference/analytics#get-extension-analytics) | - | - |
+//! | [Get Game Analytics](https://dev.twitch.tv/docs/api/reference/analytics#get-game-analytics) | - | - |
 //!
 //! </details>
 //!
@@ -57,10 +57,10 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Bits Leaderboard](https://dev.twitch.tv/docs/api/reference#get-bits-leaderboard) | - | [`bits::get_bits_leaderboard`] |
-//! | [Get Cheermotes](https://dev.twitch.tv/docs/api/reference#get-cheermotes) | - | [`bits::get_cheermotes`] |
-//! | [Get Custom Power-up](https://dev.twitch.tv/docs/api/reference#get-custom-power-up) | - | - |
-//! | [Get Extension Transactions](https://dev.twitch.tv/docs/api/reference#get-extension-transactions) | - | - |
+//! | [Get Cheermotes](https://dev.twitch.tv/docs/api/reference/bits#get-cheermotes) | - | [`bits::get_cheermotes`] |
+//! | [Get Custom Power-up](https://dev.twitch.tv/docs/api/reference/bits#get-custom-power-up) | - | - |
+//! | [Get Bits Leaderboard](https://dev.twitch.tv/docs/api/reference/bits#get-bits-leaderboard) | - | [`bits::get_bits_leaderboard`] |
+//! | [Get Extension Transactions](https://dev.twitch.tv/docs/api/reference/bits#get-extension-transactions) | - | - |
 //!
 //! </details>
 //!
@@ -68,7 +68,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Content Classification Labels](https://dev.twitch.tv/docs/api/reference#get-content-classification-labels) | [`HelixClient::get_content_classification_labels`], [`HelixClient::get_content_classification_labels_for_locale`] | [`ccls::get_content_classification_labels`] |
+//! | [Get Content Classification Labels](https://dev.twitch.tv/docs/api/reference/ccls#get-content-classification-labels) | [`HelixClient::get_content_classification_labels`], [`HelixClient::get_content_classification_labels_for_locale`] | [`ccls::get_content_classification_labels`] |
 //!
 //! </details>
 //!
@@ -76,12 +76,12 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Create Custom Rewards](https://dev.twitch.tv/docs/api/reference#create-custom-rewards) | - | [`points::create_custom_rewards`] |
-//! | [Delete Custom Reward](https://dev.twitch.tv/docs/api/reference#delete-custom-reward) | - | [`points::delete_custom_reward`] |
-//! | [Get Custom Reward](https://dev.twitch.tv/docs/api/reference#get-custom-reward) | [`HelixClient::get_custom_rewards`] | [`points::get_custom_reward`] |
-//! | [Get Custom Reward Redemption](https://dev.twitch.tv/docs/api/reference#get-custom-reward-redemption) | - | [`points::get_custom_reward_redemption`] |
-//! | [Update Custom Reward](https://dev.twitch.tv/docs/api/reference#update-custom-reward) | - | [`points::update_custom_reward`] |
-//! | [Update Redemption Status](https://dev.twitch.tv/docs/api/reference#update-redemption-status) | - | [`points::update_redemption_status`] |
+//! | [Get Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#get-custom-reward) | [`HelixClient::get_custom_rewards`] | [`points::get_custom_reward`] |
+//! | [Create Custom Rewards](https://dev.twitch.tv/docs/api/reference/channel-points#create-custom-rewards) | - | [`points::create_custom_rewards`] |
+//! | [Update Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#update-custom-reward) | - | [`points::update_custom_reward`] |
+//! | [Delete Custom Reward](https://dev.twitch.tv/docs/api/reference/channel-points#delete-custom-reward) | - | [`points::delete_custom_reward`] |
+//! | [Get Custom Reward Redemption](https://dev.twitch.tv/docs/api/reference/channel-points#get-custom-reward-redemption) | - | [`points::get_custom_reward_redemption`] |
+//! | [Update Redemption Status](https://dev.twitch.tv/docs/api/reference/channel-points#update-redemption-status) | - | [`points::update_redemption_status`] |
 //!
 //! </details>
 //!
@@ -89,11 +89,11 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Information](https://dev.twitch.tv/docs/api/reference#get-channel-information) | - | [`channels::get_channel_information`] |
-//! | [Modify Channel Information](https://dev.twitch.tv/docs/api/reference#modify-channel-information) | - | [`channels::modify_channel_information`] |
-//! | [Get Channel Editors](https://dev.twitch.tv/docs/api/reference#get-channel-editors) | - | [`channels::get_channel_editors`] |
-//! | [Get Followed Channels](https://dev.twitch.tv/docs/api/reference#get-followed-channels) | [`HelixClient::get_followed_channels`] | [`channels::get_followed_channels`] |
-//! | [Get Channel Followers](https://dev.twitch.tv/docs/api/reference#get-channel-followers) | - | [`channels::get_channel_followers`] |
+//! | [Get Channel Information](https://dev.twitch.tv/docs/api/reference/channels#get-channel-information) | - | [`channels::get_channel_information`] |
+//! | [Modify Channel Information](https://dev.twitch.tv/docs/api/reference/channels#modify-channel-information) | - | [`channels::modify_channel_information`] |
+//! | [Get Channel Editors](https://dev.twitch.tv/docs/api/reference/channels#get-channel-editors) | - | [`channels::get_channel_editors`] |
+//! | [Get Followed Channels](https://dev.twitch.tv/docs/api/reference/channels#get-followed-channels) | [`HelixClient::get_followed_channels`] | [`channels::get_followed_channels`] |
+//! | [Get Channel Followers](https://dev.twitch.tv/docs/api/reference/channels#get-channel-followers) | - | [`channels::get_channel_followers`] |
 //!
 //! </details>
 //!
@@ -101,8 +101,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Charity Campaign](https://dev.twitch.tv/docs/api/reference#get-charity-campaign) | - | [`charity::get_charity_campaign`] |
-//! | [Get Charity Campaign Donations](https://dev.twitch.tv/docs/api/reference#get-charity-campaign-donations) | - | [`charity::get_charity_campaign_donations`] |
+//! | [Get Charity Campaign](https://dev.twitch.tv/docs/api/reference/charity#get-charity-campaign) | - | [`charity::get_charity_campaign`] |
+//! | [Get Charity Campaign Donations](https://dev.twitch.tv/docs/api/reference/charity#get-charity-campaign-donations) | - | [`charity::get_charity_campaign_donations`] |
 //!
 //! </details>
 //!
@@ -110,25 +110,25 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Chatters](https://dev.twitch.tv/docs/api/reference#get-chatters) | [`HelixClient::get_chatters`] | [`chat::get_chatters`] |
-//! | [Get Channel Emotes](https://dev.twitch.tv/docs/api/reference#get-channel-emotes) | [`HelixClient::get_channel_emotes_from_id`], [`HelixClient::get_channel_emotes_from_login`] | [`chat::get_channel_emotes`] |
-//! | [Get Global Emotes](https://dev.twitch.tv/docs/api/reference#get-global-emotes) | [`HelixClient::get_global_emotes`] | [`chat::get_global_emotes`] |
-//! | [Get Emote Sets](https://dev.twitch.tv/docs/api/reference#get-emote-sets) | [`HelixClient::get_emote_sets`] | [`chat::get_emote_sets`] |
-//! | [Get Channel Chat Badges](https://dev.twitch.tv/docs/api/reference#get-channel-chat-badges) | - | [`chat::get_channel_chat_badges`] |
-//! | [Get Global Chat Badges](https://dev.twitch.tv/docs/api/reference#get-global-chat-badges) | - | [`chat::get_global_chat_badges`] |
-//! | [Get Chat Settings](https://dev.twitch.tv/docs/api/reference#get-chat-settings) | [`HelixClient::get_chat_settings`] | [`chat::get_chat_settings`] |
-//! | [Get Shared Chat Session](https://dev.twitch.tv/docs/api/reference#get-shared-chat-session) | [`HelixClient::get_shared_chat_session`] | [`chat::get_shared_chat_session`] |
-//! | [Get User Emotes](https://dev.twitch.tv/docs/api/reference#get-user-emotes) | [`HelixClient::get_user_emotes`], [`HelixClient::get_user_emotes_in_channel`] | [`chat::get_user_emotes`] |
-//! | [Update Chat Settings](https://dev.twitch.tv/docs/api/reference#update-chat-settings) | - | [`chat::update_chat_settings`] |
-//! | [Send Chat Announcement](https://dev.twitch.tv/docs/api/reference#send-chat-announcement) | [`HelixClient::send_chat_announcement`] | [`chat::send_chat_announcement`] |
-//! | [Send a Shoutout](https://dev.twitch.tv/docs/api/reference#send-a-shoutout) | - | [`chat::send_a_shoutout`] |
-//! | [Send Chat Message](https://dev.twitch.tv/docs/api/reference#send-chat-message) | [`HelixClient::send_chat_message`], [`HelixClient::send_chat_message_reply`] | [`chat::send_chat_message`] |
-//! | [Get Pinned Chat Message](https://dev.twitch.tv/docs/api/reference#get-pinned-chat-message) | [`HelixClient::get_pinned_chat_message`] | [`chat::get_pinned_chat_message`] |
-//! | [Pin Chat Message](https://dev.twitch.tv/docs/api/reference#pin-chat-message) | [`HelixClient::pin_chat_message`] | [`chat::pin_chat_message`] |
-//! | [Update Pinned Chat Message](https://dev.twitch.tv/docs/api/reference#update-pinned-chat-message) | [`HelixClient::update_pinned_chat_message`] | [`chat::update_pinned_chat_message`] |
-//! | [Unpin Chat Message](https://dev.twitch.tv/docs/api/reference#unpin-chat-message) | [`HelixClient::unpin_chat_message`] | [`chat::unpin_chat_message`] |
-//! | [Get User Chat Color](https://dev.twitch.tv/docs/api/reference#get-user-chat-color) | [`HelixClient::get_user_chat_color`], [`HelixClient::get_users_chat_colors`] | [`chat::get_user_chat_color`] |
-//! | [Update User Chat Color](https://dev.twitch.tv/docs/api/reference#update-user-chat-color) | [`HelixClient::update_user_chat_color`] | [`chat::update_user_chat_color`] |
+//! | [Send Chat Announcement](https://dev.twitch.tv/docs/api/reference/chat#send-chat-announcement) | [`HelixClient::send_chat_announcement`] | [`chat::send_chat_announcement`] |
+//! | [Get Channel Chat Badges](https://dev.twitch.tv/docs/api/reference/chat#get-channel-chat-badges) | - | [`chat::get_channel_chat_badges`] |
+//! | [Get Global Chat Badges](https://dev.twitch.tv/docs/api/reference/chat#get-global-chat-badges) | - | [`chat::get_global_chat_badges`] |
+//! | [Get Chatters](https://dev.twitch.tv/docs/api/reference/chat#get-chatters) | [`HelixClient::get_chatters`] | [`chat::get_chatters`] |
+//! | [Get User Chat Color](https://dev.twitch.tv/docs/api/reference/chat#get-user-chat-color) | [`HelixClient::get_user_chat_color`], [`HelixClient::get_users_chat_colors`] | [`chat::get_user_chat_color`] |
+//! | [Update User Chat Color](https://dev.twitch.tv/docs/api/reference/chat#update-user-chat-color) | [`HelixClient::update_user_chat_color`] | [`chat::update_user_chat_color`] |
+//! | [Get Channel Emotes](https://dev.twitch.tv/docs/api/reference/chat#get-channel-emotes) | [`HelixClient::get_channel_emotes_from_id`], [`HelixClient::get_channel_emotes_from_login`] | [`chat::get_channel_emotes`] |
+//! | [Get Global Emotes](https://dev.twitch.tv/docs/api/reference/chat#get-global-emotes) | [`HelixClient::get_global_emotes`] | [`chat::get_global_emotes`] |
+//! | [Get Emote Sets](https://dev.twitch.tv/docs/api/reference/chat#get-emote-sets) | [`HelixClient::get_emote_sets`] | [`chat::get_emote_sets`] |
+//! | [Get User Emotes](https://dev.twitch.tv/docs/api/reference/chat#get-user-emotes) | [`HelixClient::get_user_emotes`], [`HelixClient::get_user_emotes_in_channel`] | [`chat::get_user_emotes`] |
+//! | [Send Chat Message](https://dev.twitch.tv/docs/api/reference/chat#send-chat-message) | [`HelixClient::send_chat_message`], [`HelixClient::send_chat_message_reply`] | [`chat::send_chat_message`] |
+//! | [Get Pinned Chat Message](https://dev.twitch.tv/docs/api/reference/chat#get-pinned-chat-message) | [`HelixClient::get_pinned_chat_message`] | [`chat::get_pinned_chat_message`] |
+//! | [Pin Chat Message](https://dev.twitch.tv/docs/api/reference/chat#pin-chat-message) | [`HelixClient::pin_chat_message`] | [`chat::pin_chat_message`] |
+//! | [Update Pinned Chat Message](https://dev.twitch.tv/docs/api/reference/chat#update-pinned-chat-message) | [`HelixClient::update_pinned_chat_message`] | [`chat::update_pinned_chat_message`] |
+//! | [Unpin Chat Message](https://dev.twitch.tv/docs/api/reference/chat#unpin-chat-message) | [`HelixClient::unpin_chat_message`] | [`chat::unpin_chat_message`] |
+//! | [Get Chat Settings](https://dev.twitch.tv/docs/api/reference/chat#get-chat-settings) | [`HelixClient::get_chat_settings`] | [`chat::get_chat_settings`] |
+//! | [Update Chat Settings](https://dev.twitch.tv/docs/api/reference/chat#update-chat-settings) | - | [`chat::update_chat_settings`] |
+//! | [Send a Shoutout](https://dev.twitch.tv/docs/api/reference/chat#send-a-shoutout) | - | [`chat::send_a_shoutout`] |
+//! | [Get Shared Chat Session](https://dev.twitch.tv/docs/api/reference/chat#get-shared-chat-session) | [`HelixClient::get_shared_chat_session`] | [`chat::get_shared_chat_session`] |
 //!
 //! </details>
 //!
@@ -136,10 +136,10 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Create Clip](https://dev.twitch.tv/docs/api/reference#create-clip) | - | [`clips::create_clip`] |
-//! | [Create Clip From VOD](https://dev.twitch.tv/docs/api/reference#create-clip-from-vod) | [`HelixClient::create_clip_from_vod`] | [`clips::create_clip_from_vod`] |
-//! | [Get Clips](https://dev.twitch.tv/docs/api/reference#get-clips) | - | [`clips::get_clips`] |
-//! | [Get Clips Download](https://dev.twitch.tv/docs/api/reference#get-clips-download) | [`HelixClient::get_clips_download`] | [`clips::get_clips_download`] |
+//! | [Get Clips](https://dev.twitch.tv/docs/api/reference/clips#get-clips) | - | [`clips::get_clips`] |
+//! | [Create Clip](https://dev.twitch.tv/docs/api/reference/clips#create-clip) | - | [`clips::create_clip`] |
+//! | [Get Clips Download](https://dev.twitch.tv/docs/api/reference/clips#get-clips-download) | [`HelixClient::get_clips_download`] | [`clips::get_clips_download`] |
+//! | [Create Clip From VOD](https://dev.twitch.tv/docs/api/reference/clips#create-clip-from-vod) | [`HelixClient::create_clip_from_vod`] | [`clips::create_clip_from_vod`] |
 //!
 //! </details>
 //!
@@ -147,12 +147,12 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Conduits](https://dev.twitch.tv/docs/api/reference#get-conduits) | [`HelixClient::get_conduits`] | [`eventsub::get_conduits`] |
-//! | [Create Conduits](https://dev.twitch.tv/docs/api/reference#create-conduits) | [`HelixClient::create_conduit`] | [`eventsub::create_conduit`] |
-//! | [Update Conduits](https://dev.twitch.tv/docs/api/reference#update-conduits) | [`HelixClient::update_conduit`] | [`eventsub::update_conduit`] |
-//! | [Delete Conduit](https://dev.twitch.tv/docs/api/reference#delete-conduit) | [`HelixClient::delete_conduit`] | [`eventsub::delete_conduit`] |
-//! | [Get Conduit Shards](https://dev.twitch.tv/docs/api/reference#get-conduit-shards) | [`HelixClient::get_conduit_shards`] | [`eventsub::get_conduit_shards`] |
-//! | [Update Conduit Shards](https://dev.twitch.tv/docs/api/reference#update-conduit-shards) | [`HelixClient::update_conduit_shards`] | [`eventsub::update_conduit_shards`] |
+//! | [Get Conduits](https://dev.twitch.tv/docs/api/reference/conduits#get-conduits) | [`HelixClient::get_conduits`] | [`eventsub::get_conduits`] |
+//! | [Create Conduits](https://dev.twitch.tv/docs/api/reference/conduits#create-conduits) | [`HelixClient::create_conduit`] | [`eventsub::create_conduit`] |
+//! | [Update Conduits](https://dev.twitch.tv/docs/api/reference/conduits#update-conduits) | [`HelixClient::update_conduit`] | [`eventsub::update_conduit`] |
+//! | [Delete Conduit](https://dev.twitch.tv/docs/api/reference/conduits#delete-conduit) | [`HelixClient::delete_conduit`] | [`eventsub::delete_conduit`] |
+//! | [Get Conduit Shards](https://dev.twitch.tv/docs/api/reference/conduits#get-conduit-shards) | [`HelixClient::get_conduit_shards`] | [`eventsub::get_conduit_shards`] |
+//! | [Update Conduit Shards](https://dev.twitch.tv/docs/api/reference/conduits#update-conduit-shards) | [`HelixClient::update_conduit_shards`] | [`eventsub::update_conduit_shards`] |
 //!
 //! </details>
 //!
@@ -160,8 +160,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Drops Entitlements](https://dev.twitch.tv/docs/api/reference#get-drops-entitlements) | - | - |
-//! | [Update Drops Entitlements](https://dev.twitch.tv/docs/api/reference#update-drops-entitlements) | - | - |
+//! | [Get Drops Entitlements](https://dev.twitch.tv/docs/api/reference/entitlements#get-drops-entitlements) | - | - |
+//! | [Update Drops Entitlements](https://dev.twitch.tv/docs/api/reference/entitlements#update-drops-entitlements) | - | - |
 //!
 //! </details>
 //!
@@ -169,9 +169,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Create EventSub Subscription](https://dev.twitch.tv/docs/api/reference#create-eventsub-subscription) | [`HelixClient::create_eventsub_subscription`] | [`eventsub::create_eventsub_subscription`] |
-//! | [Delete EventSub Subscription](https://dev.twitch.tv/docs/api/reference#delete-eventsub-subscription) | [`HelixClient::delete_eventsub_subscription`] | [`eventsub::delete_eventsub_subscription`] |
-//! | [Get EventSub Subscriptions](https://dev.twitch.tv/docs/api/reference#get-eventsub-subscriptions) | [`HelixClient::get_eventsub_subscriptions`] | [`eventsub::get_eventsub_subscriptions`] |
+//! | [Get EventSub Subscriptions](https://dev.twitch.tv/docs/api/reference/eventsub#get-eventsub-subscriptions) | [`HelixClient::get_eventsub_subscriptions`] | [`eventsub::get_eventsub_subscriptions`] |
+//! | [Create EventSub Subscription](https://dev.twitch.tv/docs/api/reference/eventsub#create-eventsub-subscription) | [`HelixClient::create_eventsub_subscription`] | [`eventsub::create_eventsub_subscription`] |
+//! | [Delete EventSub Subscription](https://dev.twitch.tv/docs/api/reference/eventsub#delete-eventsub-subscription) | [`HelixClient::delete_eventsub_subscription`] | [`eventsub::delete_eventsub_subscription`] |
 //!
 //! </details>
 //!
@@ -179,18 +179,18 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference#get-extension-configuration-segment) | - | - |
-//! | [Set Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference#set-extension-configuration-segment) | - | - |
-//! | [Set Extension Required Configuration](https://dev.twitch.tv/docs/api/reference#set-extension-required-configuration) | - | - |
-//! | [Send Extension PubSub Message](https://dev.twitch.tv/docs/api/reference#send-extension-pubsub-message) | - | - |
-//! | [Get Extension Live Channels](https://dev.twitch.tv/docs/api/reference#get-extension-live-channels) | - | - |
-//! | [Get Extension Secrets](https://dev.twitch.tv/docs/api/reference#get-extension-secrets) | - | - |
-//! | [Create Extension Secret](https://dev.twitch.tv/docs/api/reference#create-extension-secret) | - | - |
-//! | [Send Extension Chat Message](https://dev.twitch.tv/docs/api/reference#send-extension-chat-message) | - | - |
-//! | [Get Extensions](https://dev.twitch.tv/docs/api/reference#get-extensions) | - | - |
-//! | [Get Released Extensions](https://dev.twitch.tv/docs/api/reference#get-released-extensions) | - | - |
-//! | [Get Extension Bits Products](https://dev.twitch.tv/docs/api/reference#get-extension-bits-products) | - | - |
-//! | [Update Extension Bits Product](https://dev.twitch.tv/docs/api/reference#update-extension-bits-product) | - | - |
+//! | [Get Extension Bits Products](https://dev.twitch.tv/docs/api/reference/extensions#get-extension-bits-products) | - | - |
+//! | [Update Extension Bits Product](https://dev.twitch.tv/docs/api/reference/extensions#update-extension-bits-product) | - | - |
+//! | [Get Extensions](https://dev.twitch.tv/docs/api/reference/extensions#get-extensions) | - | - |
+//! | [Send Extension Chat Message](https://dev.twitch.tv/docs/api/reference/extensions#send-extension-chat-message) | - | - |
+//! | [Get Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference/extensions#get-extension-configuration-segment) | - | - |
+//! | [Set Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference/extensions#set-extension-configuration-segment) | - | - |
+//! | [Get Extension Secrets](https://dev.twitch.tv/docs/api/reference/extensions#get-extension-secrets) | - | - |
+//! | [Create Extension Secret](https://dev.twitch.tv/docs/api/reference/extensions#create-extension-secret) | - | - |
+//! | [Get Extension Live Channels](https://dev.twitch.tv/docs/api/reference/extensions#get-extension-live-channels) | - | - |
+//! | [Send Extension PubSub Message](https://dev.twitch.tv/docs/api/reference/extensions#send-extension-pubsub-message) | - | - |
+//! | [Get Released Extensions](https://dev.twitch.tv/docs/api/reference/extensions#get-released-extensions) | - | - |
+//! | [Set Extension Required Configuration](https://dev.twitch.tv/docs/api/reference/extensions#set-extension-required-configuration) | - | - |
 //!
 //! </details>
 //!
@@ -198,8 +198,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Top Games](https://dev.twitch.tv/docs/api/reference#get-top-games) | - | [`games::get_top_games`] |
-//! | [Get Games](https://dev.twitch.tv/docs/api/reference#get-games) | [`HelixClient::get_games_by_id`] | [`games::get_games`] |
+//! | [Get Games](https://dev.twitch.tv/docs/api/reference/games#get-games) | [`HelixClient::get_games_by_id`] | [`games::get_games`] |
+//! | [Get Top Games](https://dev.twitch.tv/docs/api/reference/games#get-top-games) | - | [`games::get_top_games`] |
 //!
 //! </details>
 //!
@@ -207,7 +207,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Creator Goals](https://dev.twitch.tv/docs/api/reference#get-creator-goals) | - | [`goals::get_creator_goals`] |
+//! | [Get Creator Goals](https://dev.twitch.tv/docs/api/reference/goals#get-creator-goals) | - | [`goals::get_creator_goals`] |
 //!
 //! </details>
 //!
@@ -215,18 +215,18 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Guest Star Settings](https://dev.twitch.tv/docs/api/reference#get-channel-guest-star-settings) | - | - |
-//! | [Update Channel Guest Star Settings](https://dev.twitch.tv/docs/api/reference#update-channel-guest-star-settings) | - | - |
-//! | [Get Guest Star Session](https://dev.twitch.tv/docs/api/reference#get-guest-star-session) | - | - |
-//! | [Create Guest Star Session](https://dev.twitch.tv/docs/api/reference#create-guest-star-session) | - | - |
-//! | [End Guest Star Session](https://dev.twitch.tv/docs/api/reference#end-guest-star-session) | - | - |
-//! | [Get Guest Star Invites](https://dev.twitch.tv/docs/api/reference#get-guest-star-invites) | - | - |
-//! | [Send Guest Star Invite](https://dev.twitch.tv/docs/api/reference#send-guest-star-invite) | - | - |
-//! | [Delete Guest Star Invite](https://dev.twitch.tv/docs/api/reference#delete-guest-star-invite) | - | - |
-//! | [Assign Guest Star Slot](https://dev.twitch.tv/docs/api/reference#assign-guest-star-slot) | - | - |
-//! | [Update Guest Star Slot](https://dev.twitch.tv/docs/api/reference#update-guest-star-slot) | - | - |
-//! | [Delete Guest Star Slot](https://dev.twitch.tv/docs/api/reference#delete-guest-star-slot) | - | - |
-//! | [Update Guest Star Slot Settings](https://dev.twitch.tv/docs/api/reference#update-guest-star-slot-settings) | - | - |
+//! | [Get Channel Guest Star Settings](https://dev.twitch.tv/docs/api/reference/guest-star#get-channel-guest-star-settings) | - | - |
+//! | [Update Channel Guest Star Settings](https://dev.twitch.tv/docs/api/reference/guest-star#update-channel-guest-star-settings) | - | - |
+//! | [Get Guest Star Invites](https://dev.twitch.tv/docs/api/reference/guest-star#get-guest-star-invites) | - | - |
+//! | [Send Guest Star Invite](https://dev.twitch.tv/docs/api/reference/guest-star#send-guest-star-invite) | - | - |
+//! | [Delete Guest Star Invite](https://dev.twitch.tv/docs/api/reference/guest-star#delete-guest-star-invite) | - | - |
+//! | [Get Guest Star Session](https://dev.twitch.tv/docs/api/reference/guest-star#get-guest-star-session) | - | - |
+//! | [Create Guest Star Session](https://dev.twitch.tv/docs/api/reference/guest-star#create-guest-star-session) | - | - |
+//! | [End Guest Star Session](https://dev.twitch.tv/docs/api/reference/guest-star#end-guest-star-session) | - | - |
+//! | [Assign Guest Star Slot](https://dev.twitch.tv/docs/api/reference/guest-star#assign-guest-star-slot) | - | - |
+//! | [Update Guest Star Slot](https://dev.twitch.tv/docs/api/reference/guest-star#update-guest-star-slot) | - | - |
+//! | [Delete Guest Star Slot](https://dev.twitch.tv/docs/api/reference/guest-star#delete-guest-star-slot) | - | - |
+//! | [Update Guest Star Slot Settings](https://dev.twitch.tv/docs/api/reference/guest-star#update-guest-star-slot-settings) | - | - |
 //!
 //! </details>
 //!
@@ -234,7 +234,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Hype Train Status](https://dev.twitch.tv/docs/api/reference#get-hype-train-status) | [`HelixClient::get_hype_train_status`] | [`hypetrain::get_hype_train_status`] |
+//! | [Get Hype Train Status](https://dev.twitch.tv/docs/api/reference/hype-train#get-hype-train-status) | [`HelixClient::get_hype_train_status`] | [`hypetrain::get_hype_train_status`] |
 //!
 //! </details>
 //!
@@ -242,31 +242,31 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Check AutoMod Status](https://dev.twitch.tv/docs/api/reference#check-automod-status) | - | [`moderation::check_automod_status`] |
-//! | [Manage Held AutoMod Messages](https://dev.twitch.tv/docs/api/reference#manage-held-automod-messages) | - | [`moderation::manage_held_automod_messages`] |
-//! | [Get AutoMod Settings](https://dev.twitch.tv/docs/api/reference#get-automod-settings) | - | [`moderation::get_automod_settings`] |
-//! | [Update AutoMod Settings](https://dev.twitch.tv/docs/api/reference#update-automod-settings) | - | [`moderation::update_automod_settings`] |
-//! | [Get Banned Users](https://dev.twitch.tv/docs/api/reference#get-banned-users) | [`HelixClient::get_banned_users_in_channel_from_id`] | [`moderation::get_banned_users`] |
-//! | [Ban User](https://dev.twitch.tv/docs/api/reference#ban-user) | [`HelixClient::ban_user`] | [`moderation::ban_user`] |
-//! | [Unban User](https://dev.twitch.tv/docs/api/reference#unban-user) | [`HelixClient::unban_user`] | [`moderation::unban_user`] |
-//! | [Get Unban Requests](https://dev.twitch.tv/docs/api/reference#get-unban-requests) | [`HelixClient::get_unban_requests`] | [`moderation::get_unban_requests`] |
-//! | [Resolve Unban Requests](https://dev.twitch.tv/docs/api/reference#resolve-unban-requests) | - | [`moderation::resolve_unban_request`] |
-//! | [Get Blocked Terms](https://dev.twitch.tv/docs/api/reference#get-blocked-terms) | - | [`moderation::get_blocked_terms`] |
-//! | [Add Blocked Term](https://dev.twitch.tv/docs/api/reference#add-blocked-term) | - | [`moderation::add_blocked_term`] |
-//! | [Remove Blocked Term](https://dev.twitch.tv/docs/api/reference#remove-blocked-term) | - | [`moderation::remove_blocked_term`] |
-//! | [Delete Chat Messages](https://dev.twitch.tv/docs/api/reference#delete-chat-messages) | [`HelixClient::delete_chat_message`] | [`moderation::delete_chat_messages`] |
-//! | [Get Moderated Channels](https://dev.twitch.tv/docs/api/reference#get-moderated-channels) | [`HelixClient::get_moderated_channels`] | [`moderation::get_moderated_channels`] |
-//! | [Get Moderators](https://dev.twitch.tv/docs/api/reference#get-moderators) | [`HelixClient::get_moderators_in_channel_from_id`] | [`moderation::get_moderators`] |
-//! | [Add Channel Moderator](https://dev.twitch.tv/docs/api/reference#add-channel-moderator) | [`HelixClient::add_channel_moderator`] | [`moderation::add_channel_moderator`] |
-//! | [Remove Channel Moderator](https://dev.twitch.tv/docs/api/reference#remove-channel-moderator) | [`HelixClient::remove_channel_moderator`] | [`moderation::remove_channel_moderator`] |
-//! | [Get VIPs](https://dev.twitch.tv/docs/api/reference#get-vips) | [`HelixClient::get_vips_in_channel`] | [`channels::get_vips`] |
-//! | [Add Channel VIP](https://dev.twitch.tv/docs/api/reference#add-channel-vip) | [`HelixClient::add_channel_vip`] | [`channels::add_channel_vip`] |
-//! | [Remove Channel VIP](https://dev.twitch.tv/docs/api/reference#remove-channel-vip) | [`HelixClient::remove_channel_vip`] | [`channels::remove_channel_vip`] |
-//! | [Update Shield Mode Status](https://dev.twitch.tv/docs/api/reference#update-shield-mode-status) | - | [`moderation::update_shield_mode_status`] |
-//! | [Get Shield Mode Status](https://dev.twitch.tv/docs/api/reference#get-shield-mode-status) | - | [`moderation::get_shield_mode_status`] |
-//! | [Warn Chat User](https://dev.twitch.tv/docs/api/reference#warn-chat-user) | [`HelixClient::warn_chat_user`] | [`moderation::warn_chat_user`] |
-//! | [Add Suspicious Status to Chat User](https://dev.twitch.tv/docs/api/reference#add-suspicious-status-to-chat-user) | [`HelixClient::add_suspicious_status_to_chat_user`] | [`moderation::add_suspicious_status_to_chat_user`] |
-//! | [Remove Suspicious Status From Chat User](https://dev.twitch.tv/docs/api/reference#remove-suspicious-status-from-chat-user) | [`HelixClient::remove_suspicious_status_from_chat_user`] | [`moderation::remove_suspicious_status_from_chat_user`] |
+//! | [Get VIPs](https://dev.twitch.tv/docs/api/reference/moderation#get-vips) | [`HelixClient::get_vips_in_channel`] | [`channels::get_vips`] |
+//! | [Add Channel VIP](https://dev.twitch.tv/docs/api/reference/moderation#add-channel-vip) | [`HelixClient::add_channel_vip`] | [`channels::add_channel_vip`] |
+//! | [Remove Channel VIP](https://dev.twitch.tv/docs/api/reference/moderation#remove-channel-vip) | [`HelixClient::remove_channel_vip`] | [`channels::remove_channel_vip`] |
+//! | [Manage Held AutoMod Messages](https://dev.twitch.tv/docs/api/reference/moderation#manage-held-automod-messages) | - | [`moderation::manage_held_automod_messages`] |
+//! | [Get AutoMod Settings](https://dev.twitch.tv/docs/api/reference/moderation#get-automod-settings) | - | [`moderation::get_automod_settings`] |
+//! | [Update AutoMod Settings](https://dev.twitch.tv/docs/api/reference/moderation#update-automod-settings) | - | [`moderation::update_automod_settings`] |
+//! | [Get Banned Users](https://dev.twitch.tv/docs/api/reference/moderation#get-banned-users) | [`HelixClient::get_banned_users_in_channel_from_id`] | [`moderation::get_banned_users`] |
+//! | [Ban User](https://dev.twitch.tv/docs/api/reference/moderation#ban-user) | [`HelixClient::ban_user`] | [`moderation::ban_user`] |
+//! | [Unban User](https://dev.twitch.tv/docs/api/reference/moderation#unban-user) | [`HelixClient::unban_user`] | [`moderation::unban_user`] |
+//! | [Get Blocked Terms](https://dev.twitch.tv/docs/api/reference/moderation#get-blocked-terms) | - | [`moderation::get_blocked_terms`] |
+//! | [Add Blocked Term](https://dev.twitch.tv/docs/api/reference/moderation#add-blocked-term) | - | [`moderation::add_blocked_term`] |
+//! | [Remove Blocked Term](https://dev.twitch.tv/docs/api/reference/moderation#remove-blocked-term) | - | [`moderation::remove_blocked_term`] |
+//! | [Get Moderated Channels](https://dev.twitch.tv/docs/api/reference/moderation#get-moderated-channels) | [`HelixClient::get_moderated_channels`] | [`moderation::get_moderated_channels`] |
+//! | [Delete Chat Messages](https://dev.twitch.tv/docs/api/reference/moderation#delete-chat-messages) | [`HelixClient::delete_chat_message`] | [`moderation::delete_chat_messages`] |
+//! | [Check AutoMod Status](https://dev.twitch.tv/docs/api/reference/moderation#check-automod-status) | - | [`moderation::check_automod_status`] |
+//! | [Get Moderators](https://dev.twitch.tv/docs/api/reference/moderation#get-moderators) | [`HelixClient::get_moderators_in_channel_from_id`] | [`moderation::get_moderators`] |
+//! | [Add Channel Moderator](https://dev.twitch.tv/docs/api/reference/moderation#add-channel-moderator) | [`HelixClient::add_channel_moderator`] | [`moderation::add_channel_moderator`] |
+//! | [Remove Channel Moderator](https://dev.twitch.tv/docs/api/reference/moderation#remove-channel-moderator) | [`HelixClient::remove_channel_moderator`] | [`moderation::remove_channel_moderator`] |
+//! | [Get Shield Mode Status](https://dev.twitch.tv/docs/api/reference/moderation#get-shield-mode-status) | - | [`moderation::get_shield_mode_status`] |
+//! | [Update Shield Mode Status](https://dev.twitch.tv/docs/api/reference/moderation#update-shield-mode-status) | - | [`moderation::update_shield_mode_status`] |
+//! | [Add Suspicious Status to Chat User](https://dev.twitch.tv/docs/api/reference/moderation#add-suspicious-status-to-chat-user) | [`HelixClient::add_suspicious_status_to_chat_user`] | [`moderation::add_suspicious_status_to_chat_user`] |
+//! | [Remove Suspicious Status From Chat User](https://dev.twitch.tv/docs/api/reference/moderation#remove-suspicious-status-from-chat-user) | [`HelixClient::remove_suspicious_status_from_chat_user`] | [`moderation::remove_suspicious_status_from_chat_user`] |
+//! | [Get Unban Requests](https://dev.twitch.tv/docs/api/reference/moderation#get-unban-requests) | [`HelixClient::get_unban_requests`] | [`moderation::get_unban_requests`] |
+//! | [Resolve Unban Requests](https://dev.twitch.tv/docs/api/reference/moderation#resolve-unban-requests) | - | [`moderation::resolve_unban_request`] |
+//! | [Warn Chat User](https://dev.twitch.tv/docs/api/reference/moderation#warn-chat-user) | [`HelixClient::warn_chat_user`] | [`moderation::warn_chat_user`] |
 //!
 //! </details>
 //!
@@ -274,9 +274,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Polls](https://dev.twitch.tv/docs/api/reference#get-polls) | - | [`polls::get_polls`] |
-//! | [Create Poll](https://dev.twitch.tv/docs/api/reference#create-poll) | - | [`polls::create_poll`] |
-//! | [End Poll](https://dev.twitch.tv/docs/api/reference#end-poll) | - | [`polls::end_poll`] |
+//! | [Get Polls](https://dev.twitch.tv/docs/api/reference/polls#get-polls) | - | [`polls::get_polls`] |
+//! | [Create Poll](https://dev.twitch.tv/docs/api/reference/polls#create-poll) | - | [`polls::create_poll`] |
+//! | [End Poll](https://dev.twitch.tv/docs/api/reference/polls#end-poll) | - | [`polls::end_poll`] |
 //!
 //! </details>
 //!
@@ -284,9 +284,9 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Predictions](https://dev.twitch.tv/docs/api/reference#get-predictions) | - | [`predictions::get_predictions`] |
-//! | [Create Prediction](https://dev.twitch.tv/docs/api/reference#create-prediction) | - | [`predictions::create_prediction`] |
-//! | [End Prediction](https://dev.twitch.tv/docs/api/reference#end-prediction) | - | [`predictions::end_prediction`] |
+//! | [Get Predictions](https://dev.twitch.tv/docs/api/reference/predictions#get-predictions) | - | [`predictions::get_predictions`] |
+//! | [Create Prediction](https://dev.twitch.tv/docs/api/reference/predictions#create-prediction) | - | [`predictions::create_prediction`] |
+//! | [End Prediction](https://dev.twitch.tv/docs/api/reference/predictions#end-prediction) | - | [`predictions::end_prediction`] |
 //!
 //! </details>
 //!
@@ -294,8 +294,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Start a raid](https://dev.twitch.tv/docs/api/reference#start-a-raid) | [`HelixClient::start_a_raid`] | [`raids::start_a_raid`] |
-//! | [Cancel a raid](https://dev.twitch.tv/docs/api/reference#cancel-a-raid) | [`HelixClient::cancel_a_raid`] | [`raids::cancel_a_raid`] |
+//! | [Start a raid](https://dev.twitch.tv/docs/api/reference/raids#start-a-raid) | [`HelixClient::start_a_raid`] | [`raids::start_a_raid`] |
+//! | [Cancel a raid](https://dev.twitch.tv/docs/api/reference/raids#cancel-a-raid) | [`HelixClient::cancel_a_raid`] | [`raids::cancel_a_raid`] |
 //!
 //! </details>
 //!
@@ -303,12 +303,12 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference#get-channel-stream-schedule) | - | [`schedule::get_channel_stream_schedule`] |
-//! | [Get Channel iCalendar](https://dev.twitch.tv/docs/api/reference#get-channel-icalendar) | - | - |
-//! | [Update Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference#update-channel-stream-schedule) | - | [`schedule::update_channel_stream_schedule`] |
-//! | [Create Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#create-channel-stream-schedule-segment) | - | [`schedule::create_channel_stream_schedule_segment`] |
-//! | [Update Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#update-channel-stream-schedule-segment) | - | [`schedule::update_channel_stream_schedule_segment`] |
-//! | [Delete Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference#delete-channel-stream-schedule-segment) | - | [`schedule::delete_channel_stream_schedule_segment`] |
+//! | [Get Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference/schedule#get-channel-stream-schedule) | - | [`schedule::get_channel_stream_schedule`] |
+//! | [Get Channel iCalendar](https://dev.twitch.tv/docs/api/reference/schedule#get-channel-icalendar) | - | - |
+//! | [Create Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#create-channel-stream-schedule-segment) | - | [`schedule::create_channel_stream_schedule_segment`] |
+//! | [Update Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#update-channel-stream-schedule-segment) | - | [`schedule::update_channel_stream_schedule_segment`] |
+//! | [Delete Channel Stream Schedule Segment](https://dev.twitch.tv/docs/api/reference/schedule#delete-channel-stream-schedule-segment) | - | [`schedule::delete_channel_stream_schedule_segment`] |
+//! | [Update Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference/schedule#update-channel-stream-schedule) | - | [`schedule::update_channel_stream_schedule`] |
 //!
 //! </details>
 //!
@@ -316,8 +316,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Search Categories](https://dev.twitch.tv/docs/api/reference#search-categories) | [`HelixClient::search_categories`] | [`search::search_categories`] |
-//! | [Search Channels](https://dev.twitch.tv/docs/api/reference#search-channels) | [`HelixClient::search_channels`] | [`search::search_channels`] |
+//! | [Search Categories](https://dev.twitch.tv/docs/api/reference/search#search-categories) | [`HelixClient::search_categories`] | [`search::search_categories`] |
+//! | [Search Channels](https://dev.twitch.tv/docs/api/reference/search#search-channels) | [`HelixClient::search_channels`] | [`search::search_channels`] |
 //!
 //! </details>
 //!
@@ -325,11 +325,11 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Stream Key](https://dev.twitch.tv/docs/api/reference#get-stream-key) | [`HelixClient::get_stream_key`] | [`streams::get_stream_key`] |
-//! | [Get Streams](https://dev.twitch.tv/docs/api/reference#get-streams) | [`HelixClient::get_streams_from_ids`], [`HelixClient::get_streams_from_logins`] | [`streams::get_streams`] |
-//! | [Get Followed Streams](https://dev.twitch.tv/docs/api/reference#get-followed-streams) | [`HelixClient::get_followed_streams`] | [`streams::get_followed_streams`] |
-//! | [Create Stream Marker](https://dev.twitch.tv/docs/api/reference#create-stream-marker) | [`HelixClient::create_stream_marker`] | [`streams::create_stream_marker`] |
-//! | [Get Stream Markers](https://dev.twitch.tv/docs/api/reference#get-stream-markers) | - | [`streams::get_stream_markers`] |
+//! | [Get Streams](https://dev.twitch.tv/docs/api/reference/streams#get-streams) | [`HelixClient::get_streams_from_ids`], [`HelixClient::get_streams_from_logins`] | [`streams::get_streams`] |
+//! | [Get Followed Streams](https://dev.twitch.tv/docs/api/reference/streams#get-followed-streams) | [`HelixClient::get_followed_streams`] | [`streams::get_followed_streams`] |
+//! | [Get Stream Key](https://dev.twitch.tv/docs/api/reference/streams#get-stream-key) | [`HelixClient::get_stream_key`] | [`streams::get_stream_key`] |
+//! | [Get Stream Markers](https://dev.twitch.tv/docs/api/reference/streams#get-stream-markers) | - | [`streams::get_stream_markers`] |
+//! | [Create Stream Marker](https://dev.twitch.tv/docs/api/reference/streams#create-stream-marker) | [`HelixClient::create_stream_marker`] | [`streams::create_stream_marker`] |
 //!
 //! </details>
 //!
@@ -337,17 +337,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Broadcaster Subscriptions](https://dev.twitch.tv/docs/api/reference#get-broadcaster-subscriptions) | [`HelixClient::get_broadcaster_subscriptions`] | [`subscriptions::get_broadcaster_subscriptions`] |
-//! | [Check User Subscription](https://dev.twitch.tv/docs/api/reference#check-user-subscription) | - | [`subscriptions::check_user_subscription`] |
-//!
-//! </details>
-//!
-//! <details><summary style="cursor: pointer">Tags 🟢 2/2</summary>
-//!
-//! | Endpoint | Helper | Module |
-//! |---|---|---|
-//! | [Get All Stream Tags](https://dev.twitch.tv/docs/api/reference#get-all-stream-tags) | - | [`tags::get_all_stream_tags`] |
-//! | [Get Stream Tags](https://dev.twitch.tv/docs/api/reference#get-stream-tags) | - | [`streams::get_stream_tags`] |
+//! | [Get Broadcaster Subscriptions](https://dev.twitch.tv/docs/api/reference/subscriptions#get-broadcaster-subscriptions) | [`HelixClient::get_broadcaster_subscriptions`] | [`subscriptions::get_broadcaster_subscriptions`] |
+//! | [Check User Subscription](https://dev.twitch.tv/docs/api/reference/subscriptions#check-user-subscription) | - | [`subscriptions::check_user_subscription`] |
 //!
 //! </details>
 //!
@@ -355,8 +346,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Channel Teams](https://dev.twitch.tv/docs/api/reference#get-channel-teams) | - | [`teams::get_channel_teams`] |
-//! | [Get Teams](https://dev.twitch.tv/docs/api/reference#get-teams) | - | [`teams::get_teams`] |
+//! | [Get Teams](https://dev.twitch.tv/docs/api/reference/teams#get-teams) | - | [`teams::get_teams`] |
+//! | [Get Channel Teams](https://dev.twitch.tv/docs/api/reference/teams#get-channel-teams) | - | [`teams::get_channel_teams`] |
 //!
 //! </details>
 //!
@@ -364,15 +355,15 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Users](https://dev.twitch.tv/docs/api/reference#get-users) | [`HelixClient::get_user_from_id`], [`HelixClient::get_user_from_login`], [`HelixClient::get_users_from_ids`], [`HelixClient::get_users_from_logins`] | [`users::get_users`] |
-//! | [Update User](https://dev.twitch.tv/docs/api/reference#update-user) | [`HelixClient::update_user_description`] | [`users::update_user`] |
-//! | [Get Authorization By User](https://dev.twitch.tv/docs/api/reference#get-authorization-by-user) | [`HelixClient::get_authorization_by_user`] | [`users::get_authorization_by_user`] |
-//! | [Get User Block List](https://dev.twitch.tv/docs/api/reference#get-user-block-list) | - | [`users::get_user_block_list`] |
-//! | [Block User](https://dev.twitch.tv/docs/api/reference#block-user) | [`HelixClient::block_user`] | [`users::block_user`] |
-//! | [Unblock User](https://dev.twitch.tv/docs/api/reference#unblock-user) | [`HelixClient::unblock_user`] | [`users::unblock_user`] |
-//! | [Get User Extensions](https://dev.twitch.tv/docs/api/reference#get-user-extensions) | [`HelixClient::get_user_extensions`] | [`users::get_user_extensions`] |
-//! | [Get User Active Extensions](https://dev.twitch.tv/docs/api/reference#get-user-active-extensions) | [`HelixClient::get_user_active_extensions`] | [`users::get_user_active_extensions`] |
-//! | [Update User Extensions](https://dev.twitch.tv/docs/api/reference#update-user-extensions) | - | [`users::update_user_extensions`] |
+//! | [Get Authorization By User](https://dev.twitch.tv/docs/api/reference/users#get-authorization-by-user) | [`HelixClient::get_authorization_by_user`] | [`users::get_authorization_by_user`] |
+//! | [Get Users](https://dev.twitch.tv/docs/api/reference/users#get-users) | [`HelixClient::get_user_from_id`], [`HelixClient::get_user_from_login`], [`HelixClient::get_users_from_ids`], [`HelixClient::get_users_from_logins`] | [`users::get_users`] |
+//! | [Update User](https://dev.twitch.tv/docs/api/reference/users#update-user) | [`HelixClient::update_user_description`] | [`users::update_user`] |
+//! | [Get User Block List](https://dev.twitch.tv/docs/api/reference/users#get-user-block-list) | - | [`users::get_user_block_list`] |
+//! | [Block User](https://dev.twitch.tv/docs/api/reference/users#block-user) | [`HelixClient::block_user`] | [`users::block_user`] |
+//! | [Unblock User](https://dev.twitch.tv/docs/api/reference/users#unblock-user) | [`HelixClient::unblock_user`] | [`users::unblock_user`] |
+//! | [Get User Active Extensions](https://dev.twitch.tv/docs/api/reference/users#get-user-active-extensions) | [`HelixClient::get_user_active_extensions`] | [`users::get_user_active_extensions`] |
+//! | [Update User Extensions](https://dev.twitch.tv/docs/api/reference/users#update-user-extensions) | - | [`users::update_user_extensions`] |
+//! | [Get User Extensions](https://dev.twitch.tv/docs/api/reference/users#get-user-extensions) | [`HelixClient::get_user_extensions`] | [`users::get_user_extensions`] |
 //!
 //! </details>
 //!
@@ -380,8 +371,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Videos](https://dev.twitch.tv/docs/api/reference#get-videos) | - | [`videos::get_videos`] |
-//! | [Delete Videos](https://dev.twitch.tv/docs/api/reference#delete-videos) | - | [`videos::delete_videos`] |
+//! | [Get Videos](https://dev.twitch.tv/docs/api/reference/videos#get-videos) | - | [`videos::get_videos`] |
+//! | [Delete Videos](https://dev.twitch.tv/docs/api/reference/videos#delete-videos) | - | [`videos::delete_videos`] |
 //!
 //! </details>
 //!
@@ -389,7 +380,7 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Send Whisper](https://dev.twitch.tv/docs/api/reference#send-whisper) | [`HelixClient::send_whisper`] | [`whispers::send_whisper`] |
+//! | [Send Whisper](https://dev.twitch.tv/docs/api/reference/whispers#send-whisper) | [`HelixClient::send_whisper`] | [`whispers::send_whisper`] |
 //!
 //! </details>
 //!
