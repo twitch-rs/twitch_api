@@ -8,8 +8,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Start a raid](https://dev.twitch.tv/docs/api/reference#start-a-raid) | [`HelixClient::start_a_raid`](crate::helix::HelixClient::start_a_raid) | [`start_a_raid`] |
-//! | [Cancel a raid](https://dev.twitch.tv/docs/api/reference#cancel-a-raid) | [`HelixClient::cancel_a_raid`](crate::helix::HelixClient::cancel_a_raid) | [`cancel_a_raid`] |
+//! | [Start a raid](https://dev.twitch.tv/docs/api/reference/raids#start-a-raid) | [`HelixClient::start_a_raid`](crate::helix::HelixClient::start_a_raid) | [`start_a_raid`] |
+//! | [Cancel a raid](https://dev.twitch.tv/docs/api/reference/raids#cancel-a-raid) | [`HelixClient::cancel_a_raid`](crate::helix::HelixClient::cancel_a_raid) | [`cancel_a_raid`] |
 //!
 //! </details>
 //!

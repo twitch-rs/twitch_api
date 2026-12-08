@@ -25,10 +25,10 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Bits Leaderboard](https://dev.twitch.tv/docs/api/reference#get-bits-leaderboard) | - | [`get_bits_leaderboard`] |
-//! | [Get Cheermotes](https://dev.twitch.tv/docs/api/reference#get-cheermotes) | - | [`get_cheermotes`] |
-//! | [Get Custom Power-up](https://dev.twitch.tv/docs/api/reference#get-custom-power-up) | - | - |
-//! | [Get Extension Transactions](https://dev.twitch.tv/docs/api/reference#get-extension-transactions) | - | - |
+//! | [Get Cheermotes](https://dev.twitch.tv/docs/api/reference/bits#get-cheermotes) | - | [`get_cheermotes`] |
+//! | [Get Custom Power-up](https://dev.twitch.tv/docs/api/reference/bits#get-custom-power-up) | - | - |
+//! | [Get Bits Leaderboard](https://dev.twitch.tv/docs/api/reference/bits#get-bits-leaderboard) | - | [`get_bits_leaderboard`] |
+//! | [Get Extension Transactions](https://dev.twitch.tv/docs/api/reference/bits#get-extension-transactions) | - | - |
 //!
 //! </details>
 //!

@@ -25,10 +25,10 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Create Clip](https://dev.twitch.tv/docs/api/reference#create-clip) | - | [`create_clip`] |
-//! | [Create Clip From VOD](https://dev.twitch.tv/docs/api/reference#create-clip-from-vod) | [`HelixClient::create_clip_from_vod`](crate::helix::HelixClient::create_clip_from_vod) | [`create_clip_from_vod`] |
-//! | [Get Clips](https://dev.twitch.tv/docs/api/reference#get-clips) | - | [`get_clips`] |
-//! | [Get Clips Download](https://dev.twitch.tv/docs/api/reference#get-clips-download) | [`HelixClient::get_clips_download`](crate::helix::HelixClient::get_clips_download) | [`get_clips_download`] |
+//! | [Get Clips](https://dev.twitch.tv/docs/api/reference/clips#get-clips) | - | [`get_clips`] |
+//! | [Create Clip](https://dev.twitch.tv/docs/api/reference/clips#create-clip) | - | [`create_clip`] |
+//! | [Get Clips Download](https://dev.twitch.tv/docs/api/reference/clips#get-clips-download) | [`HelixClient::get_clips_download`](crate::helix::HelixClient::get_clips_download) | [`get_clips_download`] |
+//! | [Create Clip From VOD](https://dev.twitch.tv/docs/api/reference/clips#create-clip-from-vod) | [`HelixClient::create_clip_from_vod`](crate::helix::HelixClient::create_clip_from_vod) | [`create_clip_from_vod`] |
 //!
 //! </details>
 //!

@@ -8,8 +8,8 @@
 //!
 //! | Endpoint | Helper | Module |
 //! |---|---|---|
-//! | [Get Top Games](https://dev.twitch.tv/docs/api/reference#get-top-games) | - | [`get_top_games`] |
-//! | [Get Games](https://dev.twitch.tv/docs/api/reference#get-games) | [`HelixClient::get_games_by_id`](crate::helix::HelixClient::get_games_by_id) | [`get_games`] |
+//! | [Get Games](https://dev.twitch.tv/docs/api/reference/games#get-games) | [`HelixClient::get_games_by_id`](crate::helix::HelixClient::get_games_by_id) | [`get_games`] |
+//! | [Get Top Games](https://dev.twitch.tv/docs/api/reference/games#get-top-games) | - | [`get_top_games`] |
 //!
 //! </details>
 //!

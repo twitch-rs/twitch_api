@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use clap::Parser;
 use color_eyre::Help;
 use once_cell::sync::OnceCell;
-use xshell::{cmd, Shell};
+use xshell::{Shell, cmd};
 mod collect_endpoints;
 
 static RUSTDOCFLAGS: &[&str] = &["--cfg", "nightly"];
@@ -123,7 +123,9 @@ fn main() -> color_eyre::Result<()> {
             if std::env::var("CI").is_err() {
                 res.with_suggestion(|| "try running again if rustdoc failed to load examples, see https://github.com/rust-lang/cargo/issues/10044")?;
             } else if res.is_err() {
-                println!("::error title=doc with example scraping failed::couldn't document with scraped examples, using normal doc instead");
+                println!(
+                    "::error title=doc with example scraping failed::couldn't document with scraped examples, using normal doc instead"
+                );
                 cmd!(
                     sh,
                     "cargo doc {target_dir...} -v --no-deps --features {TWITCH_API_FEATURES} -p twitch_api -p twitch_oauth2 -p twitch_types -Zunstable-options -Zrustdoc-map {last...}"
